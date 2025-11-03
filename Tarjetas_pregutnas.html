@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cartas Ciberpunk</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Courier New', monospace;
+        }
+
+        body {
+            background: url('https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/884d4739-e1b4-4a0d-9915-e886ef4bf263/dcn1d41-dc000d1c-a3ee-41d1-bef9-1e71ffa358f5.gif?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiIvZi84ODRkNDczOS1lMWI0LTRhMGQtOTkxNS1lODg2ZWY0YmYyNjMvZGNuMWQ0MS1kYzAwMGQxYy1hM2VlLTQxZDEtYmVmOS0xZTcxZmZhMzU4ZjUuZ2lmIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0._i8_fuIIOJHr-6ETWdxzrv2_2qMzmejYRPFpVK_ZQyM') center/cover fixed;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .nav-btn {
+            background: rgba(0, 255, 255, 0.2);
+            border: 2px solid #0ff;
+            color: #0ff;
+            padding: 10px 20px;
+            cursor: pointer;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+        }
+
+        .nav-btn:hover {
+            background: rgba(0, 255, 255, 0.4);
+            transform: translateY(-2px);
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
+        }
+
+        .card-container {
+            perspective: 1500px;
+            height: 300px;
+            margin: 0 auto 30px;
+            width: 350px;
+        }
+
+        .card {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            border-radius: 10px;
+        }
+
+        .card.flipped {
+            transform: rotateY(180deg);
+        }
+
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+            border: 2px solid #0ff;
+            backdrop-filter: blur(5px);
+        }
+
+        .card-front {
+            background: rgba(0, 20, 30, 0.8);
+            color: #0ff;
+        }
+
+        .card-back {
+            background: rgba(30, 0, 60, 0.8);
+            color: #ff00ff;
+            transform: rotateY(180deg);
+        }
+
+        .card h3 {
+            font-size: 18px;
+            line-height: 1.4;
+            text-shadow: 0 0 10px #0ff;
+            text-align: center;
+        }
+
+        .answer-section {
+            background: rgba(0, 10, 20, 0.7);
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #0ff;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.2);
+        }
+
+        .answer-input {
+            width: 100%;
+            padding: 12px;
+            margin: 15px 0;
+            background: rgba(0, 0, 0, 0.5);
+            border: 2px solid #0ff;
+            color: #0ff;
+            font-size: 16px;
+            border-radius: 5px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .answer-input:focus {
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
+            border-color: #ff00ff;
+        }
+
+        .submit-btn {
+            background: linear-gradient(45deg, #0ff, #ff00ff);
+            border: none;
+            color: #000;
+            padding: 12px 30px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 25px rgba(255, 0, 255, 0.7);
+        }
+
+        .result-message {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            min-height: 25px;
+            text-shadow: 0 0 5px currentColor;
+        }
+
+        .correct {
+            background: rgba(0, 255, 0, 0.2);
+            color: #0f0;
+            border: 1px solid #0f0;
+        }
+
+        .incorrect {
+            background: rgba(255, 0, 0, 0.2);
+            color: #f00;
+            border: 1px solid #f00;
+        }
+
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        @media (max-width: 600px) {
+            .card-container {
+                width: 300px;
+                height: 250px;
+            }
+            
+            .navigation {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .nav-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="cyberCanvas"></canvas>
+    
+    <div class="container">
+        <div class="navigation">
+            <button class="nav-btn" id="prevBtn">← Carta Anterior</button>
+            <button class="nav-btn" id="nextBtn">Siguiente Carta →</button>
+        </div>
+        
+        <div class="card-container">
+            <div class="card" id="card">
+                <div class="card-face card-front">
+                    <h3 id="question">Pregunta</h3>
+                </div>
+                <div class="card-face card-back">
+                    <h3 id="answer">Respuesta</h3>
+                </div>
+            </div>
+        </div>
+        
+        <div class="answer-section">
+            <input type="text" class="answer-input" id="userAnswer" placeholder="Escribe tu respuesta completa">
+            <button class="submit-btn" id="submitBtn">Enviar</button>
+            <div class="result-message" id="resultMessage"></div>
+        </div>
+    </div>
+
+    <script>
+        // Canvas para efectos ciberpunk
+        const canvas = document.getElementById('cyberCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+        
+        // Efecto de líneas ciberpunk
+        const lines = [];
+        const lineCount = 50;
+        
+        class Line {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.length = Math.random() * 100 + 50;
+                this.speed = Math.random() * 2 + 1;
+                this.opacity = Math.random() * 0.5 + 0.1;
+                this.color = Math.random() > 0.5 ? '#0ff' : '#ff00ff';
+            }
+            
+            update() {
+                this.y += this.speed;
+                if (this.y > canvas.height + this.length) {
+                    this.y = -this.length;
+                    this.x = Math.random() * canvas.width;
+                }
+            }
+            
+            draw() {
+                ctx.strokeStyle = this.color;
+                ctx.globalAlpha = this.opacity;
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(this.x, this.y);
+                ctx.lineTo(this.x, this.y + this.length);
+                ctx.stroke();
+            }
+        }
+        
+        for (let i = 0; i < lineCount; i++) {
+            lines.push(new Line());
+        }
+        
+        function animate() {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            lines.forEach(line => {
+                line.update();
+                line.draw();
+            });
+            
+            ctx.globalAlpha = 1;
+            requestAnimationFrame(animate);
+        }
+        
+        animate();
+        
+        // Datos de las preguntas con respuestas completas
+        const questions = [
+            {
+                question: "¿Por qué se produjo la crisis del software en los inicios de la industria del software?",
+                correctAnswer: "La escasez de tiempo y recursos destinados al análisis y a la realización de pruebas de seguridad."
+            },
+            {
+                question: "¿Qué hace la Unidad Aritmético Lógica (ALU) en el procesador?",
+                correctAnswer: "Realiza operaciones matemáticas y lógicas sencillas, como sumas, restas o comparar los valores entre sí."
+            },
+            {
+                question: "En los lenguajes de tipado fuerte, ¿qué característica asegura que las operaciones coincidan con los tipos de datos definidos?",
+                correctAnswer: "Verificación de Tipos en Tiempo de Compilación: Los lenguajes de tipado fuerte realizan una verificación estricta de tipos durante la compilación."
+            },
+            {
+                question: "¿Qué lenguaje de tipado fuerte se ejecuta en la JVM y combina programación funcional con orientada a objetos?",
+                correctAnswer: "Scala"
+            },
+            {
+                question: "¿Cuándo se destruyen las variables locales en un programa?",
+                correctAnswer: "Cuando la función o bloque en el que están definidas finaliza su ejecución."
+            },
+            {
+                question: "En JavaScript, un lenguaje de tipado débil, ¿qué se puede hacer sin conversiones explícitas?",
+                correctAnswer: "Permite operaciones entre diferentes tipos de datos sin la necesidad de conversiones explícitas."
+            },
+            {
+                question: "¿Qué diferencia hay entre `While` y `Do-While` en cuanto a su ejecución?",
+                correctAnswer: "A diferencia del `Do-While`, el `While` puede no ejecutarse ninguna vez si la condición es falsa desde el inicio."
+            },
+            {
+                question: "¿Cuál es la diferencia principal entre pasar un parámetro \"por valor\" y \"por referencia\"?",
+                correctAnswer: "Cuando se pasa por valor se realiza una copia de la variable, por lo que los cambios dentro de la función no afectan a la variable original."
+            },
+            {
+                question: "En lenguajes antiguos como C, ¿qué tipo de valores se podían usar en una sentencia `Switch`?",
+                correctAnswer: "Se limitaba a comparar números enteros o caracteres, sin capacidad para evaluar cadenas, booleanos o enumerados."
+            },
+            {
+                question: "¿Para qué se usa normalmente una función recursiva?",
+                correctAnswer: "Se utiliza para la resolución de problemas que pueden descomponerse en subproblemas que son similares a la tarea principal."
+            },
+            {
+                question: "Según los fundamentos de la programación, ¿qué es una variable?",
+                correctAnswer: "Es la asociación de un nombre simbólico con una zona de memoria de forma que se puede referenciar por el nombre y no por la dirección de memoria, permitiendo consultar y modificar su valor."
+            },
+            {
+                question: "¿Qué lenguaje de tipado fuerte se enfoca en seguridad, rendimiento y combina características de bajo nivel con un sistema de tipos estricto?",
+                correctAnswer: "Rust"
+            },
+            {
+                question: "Para ejecutar un programa en un lenguaje interpretado, ¿qué debe estar cargado en memoria?",
+                correctAnswer: "Tanto el intérprete como el código fuente deben estar cargados en memoria principal para su ejecución secuencial."
+            },
+            {
+                question: "¿Cuál es una ventaja de los lenguajes compilados respecto al programa resultante?",
+                correctAnswer: "El código fuente original se compila en un formato binario, lo que puede ocultar el código a usuarios finales o terceros."
+            },
+            {
+                question: "Si se quiere ejecutar un programa compilado en otro sistema o arquitectura, ¿qué hay que hacer?",
+                correctAnswer: "Es necesario volver a compilar con los parámetros requeridos para la arquitectura destino."
+            },
+            {
+                question: "¿A qué se traduce un lenguaje de alto nivel mediante un \"traductor\"?",
+                correctAnswer: "Se convierte a lenguajes de bajo nivel como ensamblador o código máquina denominado código objeto."
+            },
+            {
+                question: "¿Cómo ejecuta el intérprete el código fuente en los lenguajes interpretados?",
+                correctAnswer: "Traduce el código fuente línea a línea, detiene la traducción para ejecutarla, y luego pasa a la siguiente línea."
+            },
+            {
+                question: "¿Qué hace especial a la compilación JIT en entornos como Java o .NET?",
+                correctAnswer: "Permite compilar porciones del código fuente a medida que se necesita durante la ejecución, lo que lleva a optimizaciones específicas de la plataforma."
+            },
+            {
+                question: "¿Qué lenguaje primero compila a bytecode y luego lo ejecuta en una máquina virtual?",
+                correctAnswer: "Java"
+            },
+            {
+                question: "¿Qué ventaja tiene la interpretación frente a la compilación en cuanto al uso de memoria?",
+                correctAnswer: "El intérprete necesita menos memoria que un compilador al trabajar directamente con el código fuente."
+            },
+            {
+                question: "¿Por qué los lenguajes compilados suelen ser más eficientes que los interpretados?",
+                correctAnswer: "Debido a que el código objeto se ejecuta mucho más rápido que si se interpreta el programa fuente."
+            },
+            {
+                question: "¿Qué diferencia hay entre un editor de código y un procesador de texto al escribir programas?",
+                correctAnswer: "Los editores de código trabajan únicamente con texto plano (sin formato), a diferencia de los procesadores que almacenan texto junto con formato e imágenes."
+            },
+            {
+                question: "En la generación de un programa ejecutable, ¿qué hace la fase de \"linkado\"?",
+                correctAnswer: "Une los diferentes ficheros de código objeto y las librerías externas que son necesarias para la correcta ejecución del programa."
+            },
+            {
+                question: "¿Cuándo se considera que un editor de texto plano es un \"Editor de Código\"?",
+                correctAnswer: "Si además de la edición básica de texto, incluye funcionalidades avanzadas que están relacionadas directamente con la programación."
+            },
+            {
+                question: "¿Qué destaca del editor Sublime Text según el documento?",
+                correctAnswer: "La característica principal que lo distingue es su gran velocidad y facilidad de uso, además de ofrecer múltiples vistas."
+            },
+            {
+                question: "¿Qué se dice sobre Visual Studio Code (VSCode) en cuanto a su comunidad?",
+                correctAnswer: "Admite una gran variedad de lenguajes de programación y posee una comunidad activa dedicada a la creación de extensiones y complementos."
+            },
+            {
+                question: "¿Qué tienen en común Emacs y Vim en cuanto a su curva de aprendizaje?",
+                correctAnswer: "Ambos tienen una curva de aprendizaje empinada, pero son considerados herramientas extremadamente potentes y versátiles por usuarios avanzados."
+            },
+            {
+                question: "¿Qué editor de código abierto está pensado específicamente para desarrollo web con HTML, CSS y JavaScript?",
+                correctAnswer: "Brackets"
+            },
+            {
+                question: "¿Qué editor de Linux es fácil de usar y adecuado para principiantes?",
+                correctAnswer: "Nano"
+            },
+            {
+                question: "Cuando el ejecutable no es específico de una arquitectura, ¿qué formato de lenguaje intermedio se obtiene tras el linkado?",
+                correctAnswer: "CLI o BYTECODE que posteriormente se ejecutan mediante una máquina virtual."
+            },
+            {
+                question: "¿Qué problema solucionan las librerías dinámicas en el proceso de ejecución del software?",
+                correctAnswer: "El elevado tiempo de carga del software y el espacio necesario en la memoria principal debido al gran tamaño de los ejecutables generados."
+            },
+            {
+                question: "¿Qué riesgo de seguridad presentan las librerías dinámicas según el documento?",
+                correctAnswer: "Son un punto de entrada para virus y malware al inyectar código mediante las librerías para interceptar llamadas del sistema y poder modificarlas."
+            },
+            {
+                question: "¿Qué significa el “infierno de las DLLs”?",
+                correctAnswer: "Se refiere al problema de que una aplicación necesita una versión específica de una librería, mientras que el sistema solo puede albergar y cargar simultáneamente una versión distinta."
+            },
+            {
+                question: "En el bloque de instrucciones de un programa, ¿qué hacen las instrucciones de \"Proceso\"?",
+                correctAnswer: "Son aquellas cuya finalidad directa es alcanzar el objetivo del programa a partir de la información proporcionada en la fase de entrada."
+            },
+            {
+                question: "¿Qué incluye el bloque de declaraciones en un programa?",
+                correctAnswer: "Incluye la declaración y la instanciación de todos los objetos y elementos a procesar, tales como variables y constantes necesarias."
+            },
+            {
+                question: "¿Cuál es la función de las instrucciones de \"Salida\" en un programa?",
+                correctAnswer: "Encargarse de almacenar la información, por ejemplo en un fichero o BBDD, o mostrarla en un dispositivo de salida como la pantalla."
+            },
+            {
+                question: "En lenguajes que permiten modularidad, ¿qué concepto se usa para agrupar y encapsular código?",
+                correctAnswer: "Espacio de Nombre o Paquete"
+            },
+            {
+                question: "¿En qué parte del código se incluyen comentarios sobre autor, licencia o propósito?",
+                correctAnswer: "Bloque de definición del fichero/Clase"
+            },
+            {
+                question: "¿Para qué sirve el bloque de uso de elementos externos en un programa?",
+                correctAnswer: "Indicar las clases o funciones externas que se van a utilizar en el programa, denominados librerías o paquetes, promoviendo la reutilización del código."
+            },
+            {
+                question: "¿Qué lenguaje se menciona como ejemplo donde los módulos actúan como espacios de nombres?",
+                correctAnswer: "Python"
+            },
+            {
+                question: "Según Edsger Dijkstra, ¿qué limitación tienen las pruebas de software?",
+                correctAnswer: "La prueba de software puede usarse para mostrar la presencia de errores, pero nunca para mostrar su ausencia."
+            },
+            {
+                question: "¿Cuál es el objetivo principal de las pruebas de software según el documento?",
+                correctAnswer: "Detectar la presencia de posibles defectos del software cuanto antes para poder corregirlos y minimizar la probabilidad de problemas en producción."
+            },
+            {
+                question: "En el Modelo V, ¿qué proceso comprueba que cada nivel del desarrollo se ha hecho correctamente?",
+                correctAnswer: "La Validación, ya que debe asegurar que el software cumple con lo requerido por el cliente al verificar los resultados del desarrollo."
+            },
+            {
+                question: "¿Qué aportan los profesionales de pruebas que no tienen los desarrolladores?",
+                correctAnswer: "Proporcionan una visión fresca y objetiva, ayudando a descubrir errores que los desarrolladores podrían pasar por alto debido a su conocimiento íntimo del código."
+            },
+            {
+                question: "Según la jerarquía de pruebas, ¿qué nivel está en el extremo opuesto de las pruebas unitarias?",
+                correctAnswer: "Las Pruebas de Aceptación, que tienen una integración absoluta de todos los elementos y una visión global del sistema propia del cliente final."
+            },
+            {
+                question: "¿Qué pruebas se hacen al final del desarrollo y son realizadas por el cliente y los usuarios finales?",
+                correctAnswer: "Pruebas de Aceptación"
+            },
+            {
+                question: "En pruebas unitarias, ¿por qué es importante que no dependan del entorno ni entre ellas?",
+                correctAnswer: "Debido a este principio, muchas herramientas de Testing unitario ejecutan las pruebas de forma aleatoria, sin afectar su resultado final."
+            },
+            {
+                question: "¿Qué pregunta responde el proceso de Verificación (y no la Validación)?",
+                correctAnswer: "¿El software cumple con sus requisitos y ha sido construido correctamente según lo planeado en la fase de diseño?"
+            },
+            {
+                question: "¿Cuál es el propósito de las pruebas de integración?",
+                correctAnswer: "Verificar la funcionalidad y la seguridad entre los componentes que han sido integrados, identificando problemas que ocurren cuando las unidades se combinan."
+            },
+            {
+                question: "¿Cómo se llaman las pruebas que evalúan rendimiento, estabilidad o recuperación del sistema?",
+                correctAnswer: "Pruebas No Funcionales (Performance)"
+            },
+            {
+                question: "¿En qué se diferencian las pruebas Alfa de las Beta?",
+                correctAnswer: "Las Alfa se llevan a cabo por el cliente, en el lugar de desarrollo y en un entorno controlado; las Beta las llevan a cabo los usuarios finales en lugares de trabajo no controlados por el desarrollador."
+            },
+            {
+                question: "¿Qué tecnología usa un entorno aislado que comparte el kernel del sistema operativo y es más ligera que una VM?",
+                correctAnswer: "Contenedores (Containers)"
+            },
+            {
+                question: "Según buenas prácticas, ¿qué se recomienda para manejar errores en el código?",
+                correctAnswer: "La implementación de try-catch para gestionar excepciones y evitar la exposición de información interna o sensible."
+            },
+            {
+                question: "¿Qué riesgo mitigan los entornos controlados (sandboxes) a nivel de sistema?",
+                correctAnswer: "Asegurar que si una aplicación aislada se compromete, no comprometa la estabilidad o la seguridad del sistema operativo principal."
+            },
+            {
+                question: "En entornos serverless como AWS Lambda, ¿qué ya no tiene que gestionar el desarrollador?",
+                correctAnswer: "La necesidad de gestionar el servidor anfitrión, ya que permiten ejecutar código sin preocuparse por la infraestructura subyacente."
+            },
+            {
+                question: "¿Qué dos aspectos deben considerarse al validar parámetros de entrada por seguridad?",
+                correctAnswer: "La limpieza de caracteres y la comprobación de límites de los datos recibidos para prevenir ataques de inyección."
+            },
+            {
+                question: "¿Qué mecanismo emula un sistema operativo completo dentro de otro?",
+                correctAnswer: "Máquinas Virtuales (VM)"
+            }
+        ];
+
+        // Elementos del DOM
+        const card = document.getElementById('card');
+        const questionEl = document.getElementById('question');
+        const answerEl = document.getElementById('answer');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const userAnswer = document.getElementById('userAnswer');
+        const submitBtn = document.getElementById('submitBtn');
+        const resultMessage = document.getElementById('resultMessage');
+
+        // Estado actual
+        let currentQuestionIndex = 0;
+        let isFlipped = false;
+
+        // Inicializar la primera pregunta
+        function updateCard() {
+            const currentQuestion = questions[currentQuestionIndex];
+            questionEl.textContent = currentQuestion.question;
+            answerEl.textContent = currentQuestion.correctAnswer;
+            userAnswer.value = '';
+            resultMessage.textContent = '';
+            resultMessage.className = 'result-message';
+            
+            // Resetear la carta
+            isFlipped = false;
+            card.classList.remove('flipped');
+        }
+
+        // Función para reproducir sonido
+        function playFlipSound() {
+            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            oscillator.frequency.setValueAtTime(440, audioContext.currentTime);
+            oscillator.frequency.exponentialRampToValueAtTime(880, audioContext.currentTime + 0.2);
+            
+            gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.2);
+            
+            oscillator.start();
+            oscillator.stop(audioContext.currentTime + 0.2);
+        }
+
+        // Eventos de navegación
+        prevBtn.addEventListener('click', () => {
+            currentQuestionIndex = (currentQuestionIndex - 1 + questions.length) % questions.length;
+            updateCard();
+        });
+
+        nextBtn.addEventListener('click', () => {
+            currentQuestionIndex = (currentQuestionIndex + 1) % questions.length;
+            updateCard();
+        });
+
+        // Evento para girar la carta al hacer clic
+        card.addEventListener('click', () => {
+            isFlipped = !isFlipped;
+            card.classList.toggle('flipped');
+            playFlipSound();
+        });
+
+        // Evento para enviar la respuesta
+        submitBtn.addEventListener('click', () => {
+            const userResponse = userAnswer.value.trim();
+            const correctAnswer = questions[currentQuestionIndex].correctAnswer;
+            
+            if (!userResponse) {
+                resultMessage.textContent = 'Por favor, ingresa tu respuesta';
+                resultMessage.className = 'result-message incorrect';
+                return;
+            }
+            
+            // Comparar la respuesta del usuario con la correcta (ignorando mayúsculas/minúsculas y espacios extra)
+            const normalizedUserResponse = userResponse.toLowerCase().trim();
+            const normalizedCorrectAnswer = correctAnswer.toLowerCase().trim();
+            
+            if (normalizedUserResponse === normalizedCorrectAnswer) {
+                resultMessage.textContent = '¡Correcto! 🎉';
+                resultMessage.className = 'result-message correct';
+            } else {
+                resultMessage.textContent = `Incorrecto. La respuesta correcta es: ${correctAnswer}`;
+                resultMessage.className = 'result-message incorrect';
+            }
+            
+            // Girar la carta si no está girada
+            if (!isFlipped) {
+                isFlipped = true;
+                card.classList.add('flipped');
+                playFlipSound();
+            }
+        });
+
+        // Inicializar
+        updateCard();
+    </script>
+</body>
+</html>
+
